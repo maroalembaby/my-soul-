@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>For You ❤️</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial;
+  background:#000;
+  overflow:hidden;
+  color:#fff;
+}
+
+.glow{
+  position:absolute;
+  width:100%;
+  height:100%;
+  background:radial-gradient(circle at center, rgba(255,0,80,0.25), transparent 50%);
+}
+
+#lockBox{
+  position:absolute;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%);
+  background:#0a0a0a;
+  border:1px solid #ff2e63;
+  box-shadow:0 0 25px #ff2e63;
+  color:#fff;
+  padding:25px;
+  border-radius:15px;
+  text-align:center;
+  width:350px;
+}
+
+input{
+  padding:10px;
+  width:90%;
+  margin-top:10px;
+  border-radius:8px;
+  border:1px solid #ff2e63;
+  background:#111;
+  color:#fff;
+}
+
+button{
+  margin-top:10px;
+  padding:10px 20px;
+  border:none;
+  background:#ff2e63;
+  color:white;
+  border-radius:8px;
+  cursor:pointer;
+}
+
+#page{
+  display:none;
+  text-align:center;
+  width:100%;
+  position:relative;
+  z-index:10;
+  margin-top:50px;
+}
+
+.heartText{
+  font-size:28px;
+  text-shadow:0 0 15px red;
+}
+
+.slider{
+  width:330px;
+  height:430px;
+  margin:auto;
+  border-radius:15px;
+  overflow:hidden;
+  border:3px solid #ff2e63;
+  box-shadow:0 0 25px #ff2e63;
+}
+
+.slider img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.controls button{
+  padding:8px 15px;
+  margin:5px;
+  background:#111;
+  border:1px solid #ff2e63;
+  color:#ff2e63;
+  border-radius:8px;
+}
+
+.msg{
+  max-width:600px;
+  margin:auto;
+  font-size:20px;
+  line-height:1.7;
+  text-shadow:0 0 10px #ff2e63;
+}
+
+/* قلوب متحركة */
+.heart{
+  position:fixed;
+  color:#ff2e63;
+  font-size:25px;
+  animation:floatUp 6s linear infinite;
+  opacity:0.7;
+}
+
+@keyframes floatUp{
+  from{transform:translateY(100vh) scale(0.5);}
+  to{transform:translateY(-10vh) scale(1.6);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="glow"></div>
+
+<div id="lockBox">
+  <h2>ادخل الباسورد 🔐</h2>
+  <input type="password" id="pass" placeholder="••••••">
+  <button onclick="check()">دخول</button>
+  <p id="err" style="color:#ff2e63;"></p>
+</div>
+
+<div id="page">
+
+<h1 class="heartText">❤️ For You ❤️</h1>
+
+<div class="slider">
+  <img id="img" src="photo1.jpg">
+</div>
+
+<div class="controls">
+  <button onclick="prev()">⬅️</button>
+  <button onclick="next()">➡️</button>
+</div>
+
+<br>
+
+<div class="msg">
+انا عمرى ما حبيت حد زى ما حبيتك ولا كان فى دماغى الحب ومكانش فى حساباتى انى احب بصراحه بس اما شوفتك وعرفتك لقيت نفسى بحبك من غير ما افكر مره اكتر حاجه مهمه فى حياتى هى انتى .
+<br>
+مهمتى فى الدنيا انك تكوني مبسوطة وقلبي دايمًا ليكي… بحبك لحد آخر نفس ❤️
+</div>
+
+<br>
+
+<iframe id="music" width="0" height="0"
+src="https://www.youtube.com/embed/nyuo9-OjNNg?autoplay=1&loop=1&playlist=nyuo9-OjNNg&mute=1"
+allow="autoplay">
+</iframe>
+
+<button onclick="unmute()">🎧 شغل المزيكا</button>
+
+</div>
+
+<script>
+function check(){
+  let p = document.getElementById("pass").value;
+  if(p === "612025"){
+    document.getElementById("lockBox").style.display="none";
+    document.getElementById("page").style.display="block";
+  }else{
+    document.getElementById("err").innerText="الباسورد غلط 😅";
+  }
+}
+
+let photos = ["photo1.jpg","photo2.jpg","photo3.jpg","photo4.jpg","photo5.jpg"];
+let i = 0;
+
+function next(){
+  i++;
+  if(i >= photos.length) i = 0;
+  document.getElementById("img").src = photos[i];
+}
+
+function prev(){
+  i--;
+  if(i < 0) i = photos.length - 1;
+  document.getElementById("img").src = photos[i];
+}
+
+function unmute(){
+  const iframe = document.getElementById("music");
+  iframe.src = "https://www.youtube.com/embed/nyuo9-OjNNg?autoplay=1&loop=1&playlist=nyuo9-OjNNg";
+}
+
+/* قلوب متولدة تلقائي */
+setInterval(()=>{
+  let heart = document.createElement("div");
+  heart.innerHTML="❤️";
+  heart.className="heart";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.fontSize=(20+Math.random()*40)+"px";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),6000);
+},400);
+</script>
+
+</body>
+</html>
